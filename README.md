@@ -48,7 +48,7 @@ transport := &http.Transport{
     TLSNextProto:      map[string]func(string, *tls.Conn) http.RoundTripper{},
 }
 
-client := websitecontacts.NewClient(apiKey, simplegeoip.ClientParams{
+client := websitecontacts.NewClient(apiKey, websitecontacts.ClientParams{
     HTTPClient: &http.Client{
         Transport: transport,
         Timeout:   20 * time.Second,
@@ -66,7 +66,7 @@ Website Contacts API lets you get well-structured domain owner contact informati
 ```go
 
 // Make request to get parsed Website Contacts API response for the domain name
-wContactsResp, resp, err := client.Get(ctx, "whoisxmlapi.com")
+wContactsResp, _, err := client.Get(ctx, "whoisxmlapi.com")
 if err != nil {
     log.Fatal(err)
 }
