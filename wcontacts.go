@@ -127,6 +127,10 @@ func (service wContactsServiceOp) Get(
 		}
 	}
 
+	if respErr := checkResponse(resp.Response); respErr != nil {
+		return nil, resp, respErr
+	}
+
 	return &wContactsResp.WContactsResponse, resp, nil
 }
 
